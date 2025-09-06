@@ -1,0 +1,36 @@
+@font-face {
+  font-family: "Work Sans";
+  src: url("./../assets/fonts/static/WorkSans-Regular.ttf");
+  font-weight: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Work Sans";
+  src: url("./../assets/fonts/static/WorkSans-SemiBold.ttf");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Work Sans";
+  src: url("./../assets/fonts/static/WorkSans-Bold.ttf");
+  font-weight: bold;
+  font-display: swap;
+}
+
+@layer reset, theme, global, layout, module;
+
+@layer reset {
+
+}
+
+@layer theme {
+
+}
+
+@layer global {
+ body {
+  font-family: "Work Sans";
+ }
+}
