@@ -1,36 +1,178 @@
-@font-face {
-  font-family: "Work Sans";
-  src: url("./../assets/fonts/static/WorkSans-Regular.ttf");
-  font-weight: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Work Sans";
-  src: url("./../assets/fonts/static/WorkSans-SemiBold.ttf");
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Work Sans";
-  src: url("./../assets/fonts/static/WorkSans-Bold.ttf");
-  font-weight: bold;
-  font-display: swap;
-}
-
 @layer reset, theme, global, layout, module;
 
 @layer reset {
+  /* 1. Use a more-intuitive box-sizing model */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
 
+  /* 2. Remove default margin */
+  * {
+    margin: 0;
+  }
+
+  /* 3. Enable keyword animations */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      interpolate-size: allow-keywords;
+    }
+  }
+
+  body {
+    /* 4. Add accessible line-height */
+    line-height: 1.5;
+    /* 5. Improve text rendering */
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 6. Improve media defaults */
+  img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* 7. Inherit fonts for form controls */
+  input, button, textarea, select {
+    font: inherit;
+  }
+
+  /* 8. Avoid text overflows */
+  p, h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+  }
+
+  /* 9. Improve line wrapping */
+  p {
+    text-wrap: pretty;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+
+  /*
+    10. Create a root stacking context
+  */
+  #root, #__next {
+    isolation: isolate;
+  }
 }
 
 @layer theme {
+  :root {
+    /* font sizes */
+    --step--2: clamp(0.6076rem, 0.5537rem + 0.2301vw, 0.64rem);
+    --step--1: clamp(0.7292rem, 0.6111rem + 0.5037vw, 0.8rem);
+    --step-0: clamp(0.875rem, 0.6667rem + 0.8889vw, 1rem);
+    --step-1: clamp(1.05rem, 0.7167rem + 1.4222vw, 1.25rem);
+    --step-2: clamp(1.26rem, 0.7558rem + 2.1511vw, 1.5625rem);
+    --step-3: clamp(1.512rem, 0.7768rem + 3.1369vw, 1.9531rem);
+    --step-4: clamp(1.8144rem, 0.7694rem + 4.4587vw, 2.4414rem);
+    --step-5: clamp(2.1773rem, 0.7198rem + 6.2185vw, 3.0518rem);
 
+    /* spacing */
+    --space-3xs: clamp(0.25rem, 0.25rem + 0vw, 0.25rem);
+    --space-2xs: clamp(0.4375rem, 0.3333rem + 0.4444vw, 0.5rem);
+    --space-xs: clamp(0.6875rem, 0.5833rem + 0.4444vw, 0.75rem);
+    --space-s: clamp(0.875rem, 0.6667rem + 0.8889vw, 1rem);
+    --space-m: clamp(1.3125rem, 1rem + 1.3333vw, 1.5rem);
+    --space-l: clamp(1.75rem, 1.3333rem + 1.7778vw, 2rem);
+    --space-xl: clamp(2.625rem, 2rem + 2.6667vw, 3rem);
+    --space-2xl: clamp(3.5rem, 2.6667rem + 3.5556vw, 4rem);
+    --space-3xl: clamp(5.25rem, 4rem + 5.3333vw, 6rem);
+
+    /* colors */
+    --dark-purple: hsl(292, 42%, 14%);
+    --pale-purple: hsl(292, 16%, 49%);
+    --light-pink: hsl(275, 100%, 97%);
+    --box-shadow-color: hsl(281, 100%, 23%, 10%);
+    --white: hsl(0, 0%, 100%);
+  }
 }
 
 @layer global {
- body {
-  font-family: "Work Sans";
- }
+  body {
+    font-family: "Work Sans";
+    font-size: var(--step-0);
+    background: var(--light-pink);
+  }
+
+  div#app::before {
+    content: "";
+    display: block;
+    min-height: 232px;
+    background: url("/images/background-pattern-mobile.svg") center/cover
+      no-repeat;
+    background-size: cover;
+
+    @media (min-width: 375px) {
+      min-height: 320px;
+      background: url("/images/background-pattern-desktop.svg");
+    }
+  }
+
+  .container {
+    padding-inline: var(--space-m);
+  }
+
+  header {
+    display: flex;
+    gap: var(--space-l);
+  }
+
+  header::before {
+    content: url("/images/icon-star.svg");
+  }
+
+  h1 {
+    font-size: var(--step-3);
+  }
+}
+
+@layer module {
+  article {
+    min-width: 327px;
+    max-width: 600px;
+    margin-inline: auto;
+    background: var(--white);
+    padding: var(--space-m) var(--space-l);
+    margin-top: calc(-1.5 * var(--space-3xl));
+    border-radius: 8px;
+  }
+
+  article h1 {
+    color: var(--dark-purple);
+  }
+
+  details {
+    color: var(--pale-purple);
+    cursor: pointer;
+    padding-block: var(--space-m);
+  }
+
+  details + details {
+    border-top: 1px solid var(--light-pink);
+  }
+
+  summary {
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--dark-purple);
+    list-style: none;
+
+    display: flex;
+    justify-content: space-between;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: url("/images/icon-plus.svg");
+    display: inline-block;
+  }
+
+  details[open] summary::after {
+    content: url("/images/icon-minus.svg");
+  }
 }

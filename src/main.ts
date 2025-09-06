@@ -1,6 +1,8 @@
+import "./fonts.css";
 import "./style.css";
 
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
+<div class="container">
 <article>
   <header><h1>FAQs</h1></header>
   <details>
@@ -31,4 +33,5 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
     support from other community members.
   </details>
 </article>
+</div>
 `;
